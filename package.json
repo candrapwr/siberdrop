@@ -1,0 +1,24 @@
+{
+  "name": "siberdrop",
+  "version": "1.0.0",
+  "description": "Local-only peer-to-peer file sharing for devices on the same network. Inspired by PairDrop, without STUN/TURN.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "webrtc",
+    "p2p",
+    "file-sharing",
+    "lan",
+    "airdrop",
+    "pairdrop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@zip.js/zip.js": "^2.7.45",
+    "ws": "^8.18.0"
+  }
+}

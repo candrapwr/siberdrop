@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1020" />
+  <title>Siberdrop — Bagi File di Jaringan Lokal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Server connection indicator -->
+  <div id="conn-status" class="conn-status" title="Status koneksi ke server">
+    <span class="dot"></span><span class="label">Menghubungkan…</span>
+  </div>
+
+  <main id="app">
+    <!-- Brand header -->
+    <header class="brand">
+      <div class="brand-logo">
+        <div class="brand-mark">📡</div>
+        <h1 class="brand-title">Siberdrop</h1>
+      </div>
+      <p class="brand-sub">Bagi file &amp; pesan langsung antar perangkat di jaringan ini</p>
+    </header>
+
+    <!-- Local device identity + rename -->
+    <section class="me">
+      <div class="me-card">
+        <div class="me-avatar" id="me-avatar">?</div>
+        <div class="me-info">
+          <input
+            id="me-name"
+            class="me-name"
+            type="text"
+            maxlength="24"
+            spellcheck="false"
+            placeholder="Namamu"
+            title="Klik untuk mengubah nama"
+          />
+          <span class="me-sub">Perangkat ini</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peer grid -->
+    <section class="peers-wrap">
+      <h2 class="section-title">Perangkat terdekat</h2>
+      <div id="peers" class="peers">
+        <!-- peer bubbles injected here -->
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">📡</div>
+        <p>Belum ada perangkat lain terdeteksi.</p>
+        <p class="muted">Buka aplikasi ini di perangkat lain pada WiFi/jaringan yang sama.</p>
+      </div>
+    </section>
+
+    <!-- Global hint toast (status messages) -->
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- Footer hint -->
+    <footer class="foot-hint">
+      Transfer langsung peer-to-peer • Tidak ada file yang melewati server
+    </footer>
+  </main>
+
+  <!-- Hidden file input -->
+  <input id="file-input" type="file" multiple hidden />
+
+  <!-- Drag overlay -->
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-card">
+      <div class="drop-icon">⬇️</div>
+      <p>Jatuhkan file untuk dikirim ke <strong id="drop-target-name">perangkat</strong></p>
+    </div>
+  </div>
+
+  <!-- Accept-transfer dialog -->
+  <div id="accept-dialog" class="dialog-backdrop" hidden>
+    <div class="dialog">
+      <div class="dialog-icon">📥</div>
+      <h3 id="accept-title">Transfer masuk</h3>
+      <p id="accept-detail" class="dialog-detail"></p>
+      <div id="accept-files" class="dialog-files"></div>
+      <div class="dialog-actions">
+        <button id="accept-no" class="btn btn-ghost">Tolak</button>
+        <button id="accept-yes" class="btn btn-primary">Terima</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer progress / preview overlay -->
+  <div id="receive-dialog" class="dialog-backdrop" hidden>
+    <div class="dialog dialog-wide">
+      <div id="receive-header" class="receive-header">
+        <h3>Menerima…</h3>
+        <button id="receive-close" class="btn btn-icon" title="Tutup">✕</button>
+      </div>
+      <div class="progress">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="progress-text">0%</span>
+        <span id="progress-size"></span>
+      </div>
+      <div id="preview-area" class="preview-area"></div>
+      <div class="dialog-actions">
+        <button id="receive-download" class="btn btn-primary" disabled>Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send text dialog -->
+  <div id="text-dialog" class="dialog-backdrop" hidden>
+    <div class="dialog">
+      <div class="dialog-icon">💬</div>
+      <h3>Kirim pesan</h3>
+      <textarea
+        id="text-input"
+        class="text-input"
+        rows="3"
+        placeholder="Tulis pesan…"
+      ></textarea>
+      <div class="dialog-actions">
+        <button id="text-cancel" class="btn btn-ghost">Batal</button>
+        <button id="text-send" class="btn btn-primary">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- zip.js loaded as a classic script: sets the global `zip` used by the app module -->
+  <script src="vendor/zip-full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
