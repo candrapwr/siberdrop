@@ -1,4 +1,25 @@
-# Siberdrop
+<div align="center">
+
+# 📤 Siberdrop
+
+**Bagikan file peer-to-peer antar perangkat di jaringan lokal (LAN/WiFi) yang sama.**
+
+Fokus lokal saja — tanpa STUN/TURN server. Ringan, cepat, dan privat: file mengalir langsung antar browser lewat WebRTC.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![WebRTC](https://img.shields.io/badge/WebRTC-P2P-333333?logo=webrtc&logoColor=white)](https://webrtc.org/)
+[![Network](https://img.shields.io/badge/network-LAN_only-orange.svg)](#notes-and-limitations)
+[![No STUN/TURN](https://img.shields.io/badge/STUN%2FTURN-none-success.svg)](#how-it-works)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#)
+[![Stars](https://img.shields.io/github/stars/candrapwr/siberdrop?style=social&label=Star)](https://github.com/candrapwr/siberdrop/stargazers)
+
+</div>
+
+---
+
+> 🌐 Bagian dari **Ekosistem Siber** — dibangun & dirawat oleh **dataSiberLab**.
 
 Share files **peer-to-peer** between devices on the **same local network (LAN/WiFi)**. Siberdrop is focused on local sharing only, so it does not use STUN/TURN servers and stays lightweight and private.
 
@@ -127,4 +148,19 @@ Contact: [candrapwr@datasiber.com](mailto:candrapwr@datasiber.com)
 
 ## License
 
-MIT. You may use, modify, and distribute this project.
+**MIT License.** See [LICENSE](./LICENSE). You may use, modify, and distribute this project — including commercially.
+
+---
+
+## 📬 Kontak & Komunitas
+
+<div align="center">
+
+**Dibuat dengan ❤️ oleh [dataSiberLab](https://datasiber.com)** sebagai bagian dari ekosistem Siber.
+
+📧 **Kontak:** [candrapwr@datasiber.com](mailto:candrapwr@datasiber.com)
+🌐 **Website:** [datasiber.com](https://datasiber.com)
+
+Siberdrop berguna? ⭐ Star repo-nya!
+
+</div>
